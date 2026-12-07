@@ -2,3 +2,5 @@ chromadb
 fastembed
 requests
 pytest
+fastapi
+uvicorn
