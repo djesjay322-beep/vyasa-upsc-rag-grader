@@ -48,7 +48,7 @@ def chat(prompt, provider="gemini", model=None, system=None, base_url=None, api_
         return "".join(b.get("text", "") for b in data["content"])
     base = base_url or OPENAI_COMPAT[provider]
     msgs = ([{"role": "system", "content": system}] if system else []) + [{"role": "user", "content": prompt}]
-    payload = {"model": model or "gemini-2.0-flash", "messages": msgs}
+    payload = {"model": model or os.environ.get("LLM_MODEL", "gemini-3.5-flash-lite"), "messages": msgs}
     if json_mode:
         payload["response_format"] = {"type": "json_object"}
     data = _post(base + "/chat/completions", {"Authorization": f"Bearer {key}"}, payload)
